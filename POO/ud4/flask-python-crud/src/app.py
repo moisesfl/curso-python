@@ -1,5 +1,5 @@
-
-import email
+from multiprocessing.util import info
+from sys import dllhandle
 
 from click import Path
 import data_base
@@ -7,6 +7,7 @@ from flask import Flask, json, render_template, request, flash, redirect, url_fo
 import os, json
 import data_base
 from importlib.metadata import version
+
 
 #Constantes
 path_cofig_file = ("../data/config.json")
@@ -39,6 +40,11 @@ print (f"Versión paquete data_base: {version("data_base")}")
 #Init database
 mysql_db = data_base.MySQLDatabase("root", "", "clase")
 mysql_db.connect()
+
+sqlite_db = data_base.SQLiteDatabase("clase.db")
+sqlite_db.connect()
+
+
 
 #'templates' es el nombre por defecto
 app = Flask(__name__)
@@ -90,9 +96,13 @@ def post_form( ):
             #guardar datos
             alumno = data_base.Alumno(nombre, email)
             mysql_db.create(alumno)
+
+            alumno = data_base.Alumno(nombre, email)
+            sqlite_db.create (alumno)
+
+
         
             return f"Usuario {nombre} registrado correctamente."   
-
 
 
     return render_template("new_post_form.html", error = error)
@@ -104,6 +114,8 @@ def obtener_info_alumnos(slug_id):
 
     # Consulta
     info_alumno = mysql_db.read(slug_id)
+    # Consulta sqlite
+    info_alumno_sqlite = sqlite_db.read(slug_id)
     
     mesaje = (
         f"Para el id {slug_id} la información es: {info_alumno}" 
@@ -119,6 +131,9 @@ def eliminar_alumno(slug_id):
 
     #Consulta
     res = mysql_db.delete(slug_id)
+
+    #Consulta sqlite   
+    res_sqlite = sqlite_db.delete(slug_id)
 
     mesaje = (
         f"Eliminado alumnos con id {slug_id}" 

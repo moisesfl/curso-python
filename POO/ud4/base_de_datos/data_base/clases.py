@@ -167,7 +167,7 @@ class SQLiteDatabase(Database):
     def connect(self):
 
         try:
-            self.connection = sqlite3.connect(self.database)
+            self.connection = sqlite3.connect(self.database, check_same_thread=False)
 
             # Permite recuperar los registros como diccionarios
             self.connection.row_factory = sqlite3.Row
