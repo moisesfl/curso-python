@@ -1,0 +1,34 @@
+APARTADO 1
+58.4375
+
+APARTADO 2
+['ENV-101', 'ENV-103', 'ENV-104', 'ENV-105', 'ENV-106', 'ENV-107'] ['INTERNACIONAL', 'NACIONAL'] {'ENV-103': 25.0, 'ENV-105': 18.0, 'ENV-106': 25.0}
+ENV-104
+
+APARTADO 3
+Informe diario
+Número de envíos: 6
+Peso total: 98.50 kg
+Peso medio: 16.42 kg
+centro: Lugo
+responsable: Ana
+[12500.0, 25000.0, 8000.0, 18000.0, 25000.0, 10000.0]
+['ENV-103', 'ENV-104', 'ENV-107', 'ENV-106', 'ENV-101', 'ENV-105']
+
+APARTADO 4
+4
+
+APARTADO 5
+Procesamiento del registro finalizado.
+Datos inválidos: Registro incorrecto: could not convert string to float: 'error'
+Procesamiento del registro finalizado.
+Fuera de rango: ENV-203: peso y distancia deben ser mayores que cero
+Procesamiento del registro finalizado.
+Datos inválidos: Registro incorrecto: 'distancia_km'
+Procesamiento del registro finalizado.
+Datos inválidos: Registro incorrecto: float() argument must be a string or a real number, not 'NoneType'
+Procesamiento del registro finalizado.
+Fuera de rango: ENV-206: peso y distancia deben ser mayores que cero
+Procesamiento del registro finalizado.
+Procesamiento del registro finalizado.
+(2, 32.5)

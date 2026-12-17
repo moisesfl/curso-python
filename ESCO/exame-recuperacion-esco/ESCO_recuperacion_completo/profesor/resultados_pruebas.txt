@@ -1,0 +1,14 @@
+test_auditoria (test_solucion.PruebasExamen.test_auditoria) ... ok
+test_busqueda (test_solucion.PruebasExamen.test_busqueda) ... ok
+test_coste (test_solucion.PruebasExamen.test_coste) ... ok
+test_excepciones (test_solucion.PruebasExamen.test_excepciones) ... ok
+test_informe (test_solucion.PruebasExamen.test_informe) ... ok
+test_lote (test_solucion.PruebasExamen.test_lote) ... ok
+test_recursividad (test_solucion.PruebasExamen.test_recursividad) ... ok
+test_tarifas (test_solucion.PruebasExamen.test_tarifas) ... ok
+test_transformacion (test_solucion.PruebasExamen.test_transformacion) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
