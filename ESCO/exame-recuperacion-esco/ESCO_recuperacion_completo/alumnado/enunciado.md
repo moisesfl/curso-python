@@ -202,7 +202,7 @@ LOTE_REGISTROS = [
     - `DatosInvalidosError(SmartLogisticsError)`: se lanzará cuando un registro carezca de campos obligatorios o no sea posible convertir sus valores numéricos.
     - `EnvioFueraDeRangoError(SmartLogisticsError)`: se lanzará cuando los valores numéricos incumplan las reglas de negocio.
 
-2. **Procesamiento individual mediante `raise ... from ...` y `assert`.** Implemente la función `procesar_registro_individual(registro)`, que deberá:
+2. **Procesamiento individual.** Implemente la función `procesar_registro_individual(registro)`, que deberá:
 
     - Acceder a los campos obligatorios `id_envio`, `peso_kg` y `distancia_km`.
     - Convertir los valores de `peso_kg` y `distancia_km` mediante `float()`.
@@ -211,7 +211,7 @@ LOTE_REGISTROS = [
     - Si el peso o la distancia son menores o iguales a cero, lanzar una excepción `EnvioFueraDeRangoError` con un mensaje explicativo.
     - Si el registro es correcto, devolver el peso convertido.
 
-3. **Procesamiento de un lote mediante `try-except-else-finally`.** Implemente la función `procesar_lote_envios(lote_registros)`, que recorra todos los registros mediante un bucle `for` y utilice la estructura completa de gestión de excepciones:
+3. **Procesamiento de un lote.** Implemente la función `procesar_lote_envios(lote_registros)`, que recorra todos los registros y utilice la estructura completa de gestión de excepciones:
 
     - `try`: llamar a la función `procesar_registro_individual()`.
     - `except`: capturar de forma jerárquica las excepciones específicas `DatosInvalidosError` y `EnvioFueraDeRangoError`, mostrando un mensaje explicativo. A continuación, incluir un bloque `except SmartLogisticsError` como último recurso para los errores propios de la aplicación.
@@ -222,4 +222,3 @@ LOTE_REGISTROS = [
 
 ---
 
-**FIN DEL EXAMEN**
